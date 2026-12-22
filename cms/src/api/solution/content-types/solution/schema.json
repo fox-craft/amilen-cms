@@ -1,0 +1,72 @@
+{
+  "kind": "collectionType",
+  "collectionName": "solutions",
+  "info": {
+    "singularName": "solution",
+    "pluralName": "solutions",
+    "displayName": "Solution",
+    "description": "A packaged product or solution"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "websitePath": {
+      "type": "string",
+      "regex": "^/.*"
+    },
+    "summary": {
+      "type": "text",
+      "maxLength": 400
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    },
+    "coverImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "demoUrl": {
+      "type": "string"
+    },
+    "serviceAreas": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::service-area.service-area",
+      "inversedBy": "solutions"
+    },
+    "sectors": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::sector.sector",
+      "inversedBy": "solutions"
+    },
+    "projects": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::project.project",
+      "mappedBy": "solutions"
+    },
+    "posts": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::post.post",
+      "mappedBy": "solutions"
+    }
+  }
+}

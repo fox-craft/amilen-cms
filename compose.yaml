@@ -1,0 +1,110 @@
+# Production stack: Strapi (API + admin dashboard), PostgreSQL 18 and RustFS (S3 storage).
+# Host ports are bound to 127.0.0.1 only. The Nginx already on the server is the only way in.
+name: ${COMPOSE_PROJECT_NAME:-amilen-cms}
+
+services:
+  strapi:
+    image: amilen-cms:${CMS_IMAGE_TAG:-latest}
+    build:
+      context: ./cms
+      target: production
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db: { condition: service_healthy }
+      rustfs: { condition: service_healthy }
+    environment:
+      HOST: 0.0.0.0
+      PORT: 1337
+      PUBLIC_URL: ${PUBLIC_URL:?run scripts/init-env.sh first}
+      APP_KEYS: ${APP_KEYS:?}
+      API_TOKEN_SALT: ${API_TOKEN_SALT:?}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET:?}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT:?}
+      JWT_SECRET: ${JWT_SECRET:?}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?}
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${POSTGRES_DB:-strapi}
+      DATABASE_USERNAME: ${POSTGRES_USER:-strapi}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?}
+      S3_ENDPOINT: http://rustfs:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: ${S3_BUCKET:-cms-media}
+      S3_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY:?}
+      S3_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY:?}
+      MEDIA_PUBLIC_URL: ${PUBLIC_URL}/media
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+      WEBSITE_URL: ${WEBSITE_URL:-}
+      WEBSITE_REVALIDATE_URL: ${WEBSITE_REVALIDATE_URL:-}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
+      PREVIEW_SECRET: ${PREVIEW_SECRET:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_REQUIRE_TLS: ${SMTP_REQUIRE_TLS:-true}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_REPLY_TO: ${SMTP_REPLY_TO:-}
+    ports:
+      - "127.0.0.1:${CMS_PORT:-1337}:1337"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:1337/_health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 180s
+      retries: 5
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${CMS_MEMORY:-1g}
+    logging: &logging
+      driver: json-file
+      options: { max-size: 10m, max-file: "5" }
+
+  db:
+    image: ${POSTGRES_IMAGE:-postgres:18-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-strapi}
+      POSTGRES_USER: ${POSTGRES_USER:-strapi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      # From version 18 the volume goes on /var/lib/postgresql, not .../data.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    shm_size: 128m
+    mem_limit: ${DB_MEMORY:-512m}
+    logging: *logging
+
+  rustfs:
+    image: ${RUSTFS_IMAGE:-rustfs/rustfs:1.0.7}
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:?}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:?}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_OBS_LOG_DIRECTORY: "" # log to docker logs
+    volumes:
+      - media:/data
+    ports:
+      - "127.0.0.1:${RUSTFS_API_PORT:-9010}:9000" # Nginx serves /media from here
+      - "127.0.0.1:${RUSTFS_CONSOLE_PORT:-9011}:9001" # web console, via SSH tunnel only
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${RUSTFS_MEMORY:-1g}
+    logging: *logging
+
+volumes:
+  pgdata:
+  media:

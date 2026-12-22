@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_blocks_codes",
+  "info": {
+    "displayName": "Code",
+    "icon": "code"
+  },
+  "options": {},
+  "attributes": {
+    "language": {
+      "type": "string",
+      "default": "text"
+    },
+    "code": {
+      "type": "text",
+      "required": true
+    },
+    "filename": {
+      "type": "string"
+    }
+  }
+}

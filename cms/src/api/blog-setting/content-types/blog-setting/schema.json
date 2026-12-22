@@ -1,0 +1,59 @@
+{
+  "kind": "singleType",
+  "collectionName": "blog_settings",
+  "info": {
+    "singularName": "blog-setting",
+    "pluralName": "blog-settings",
+    "displayName": "Blog settings",
+    "description": "Listing page text and defaults"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "Amilen Africa Blog"
+    },
+    "description": {
+      "type": "text"
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "postsPerPage": {
+      "type": "integer",
+      "default": 12,
+      "min": 3,
+      "max": 48
+    },
+    "featuredPosts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post.post"
+    },
+    "defaultCta": {
+      "type": "component",
+      "component": "shared.cta",
+      "repeatable": false
+    },
+    "defaultSocialImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

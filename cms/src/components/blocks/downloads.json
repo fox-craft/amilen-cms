@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_blocks_downloadss",
+  "info": {
+    "displayName": "Downloads",
+    "icon": "download"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Downloads"
+    },
+    "items": {
+      "type": "component",
+      "component": "shared.download",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    }
+  }
+}

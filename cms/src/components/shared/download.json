@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_shared_downloads",
+  "info": {
+    "displayName": "Download",
+    "icon": "file"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files",
+        "images"
+      ],
+      "required": true
+    }
+  }
+}

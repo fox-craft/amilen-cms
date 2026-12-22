@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_blocks_diagrams",
+  "info": {
+    "displayName": "Diagram (Mermaid)",
+    "icon": "oneToMany"
+  },
+  "options": {},
+  "attributes": {
+    "definition": {
+      "type": "text",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "caption": {
+      "type": "string"
+    },
+    "width": {
+      "type": "enumeration",
+      "enum": [
+        "normal",
+        "wide",
+        "full"
+      ],
+      "default": "normal"
+    }
+  }
+}

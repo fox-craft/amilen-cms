@@ -1,0 +1,30 @@
+# Local testing at http://cms.amilen.test. Used together with compose.yaml; the .env made by
+# "scripts/init-env.sh local" sets COMPOSE_FILE, so a plain "docker compose up" picks up both.
+services:
+  strapi:
+    image: amilen-cms:development
+    build:
+      context: ./cms
+      target: development
+    environment:
+      NODE_ENV: development
+    volumes:
+      # Schema changes made in the Content-Type Builder are written to your working copy.
+      - ./cms/src:/app/src
+      - ./cms/config:/app/config
+      - ./cms/scripts:/app/scripts
+      - ./cms/public:/app/public
+      - ./cms/database:/app/database
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # reach the website running on your machine
+    mem_limit: 3g
+
+  proxy:
+    image: ${NGINX_IMAGE:-nginx:1.28-alpine}
+    restart: unless-stopped
+    depends_on:
+      strapi: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:${LOCAL_HTTP_PORT:-80}:80"
+    volumes:
+      - ./deploy/nginx/local.conf:/etc/nginx/conf.d/default.conf:ro

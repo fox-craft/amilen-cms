@@ -1,0 +1,43 @@
+{
+  "collectionName": "components_blocks_map_embeds",
+  "info": {
+    "displayName": "Map or dashboard embed",
+    "icon": "pinMap"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    },
+    "height": {
+      "type": "integer",
+      "default": 520,
+      "min": 200,
+      "max": 1200
+    },
+    "caption": {
+      "type": "string"
+    },
+    "fallbackImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "width": {
+      "type": "enumeration",
+      "enum": [
+        "normal",
+        "wide",
+        "full"
+      ],
+      "default": "normal"
+    }
+  }
+}

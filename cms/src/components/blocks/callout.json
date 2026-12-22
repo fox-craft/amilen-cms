@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_blocks_callouts",
+  "info": {
+    "displayName": "Callout",
+    "icon": "information"
+  },
+  "options": {},
+  "attributes": {
+    "variant": {
+      "type": "enumeration",
+      "enum": [
+        "info",
+        "tip",
+        "warning",
+        "key-finding"
+      ],
+      "default": "info"
+    },
+    "title": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "kind": "collectionType",
+  "collectionName": "posts",
+  "info": {
+    "singularName": "post",
+    "pluralName": "posts",
+    "displayName": "Blog post",
+    "description": "Articles, case studies, news and insights"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 220
+    },
+    "excerpt": {
+      "type": "text",
+      "required": true,
+      "maxLength": 320
+    },
+    "format": {
+      "type": "enumeration",
+      "enum": [
+        "article",
+        "case-study",
+        "insight",
+        "news",
+        "announcement",
+        "tutorial",
+        "event",
+        "publication"
+      ],
+      "default": "article",
+      "required": true
+    },
+    "coverImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "required": true
+    },
+    "coverAlt": {
+      "type": "string"
+    },
+    "coverCaption": {
+      "type": "string"
+    },
+    "body": {
+      "type": "dynamiczone",
+      "components": [
+        "blocks.rich-text",
+        "blocks.image",
+        "blocks.gallery",
+        "blocks.diagram",
+        "blocks.table",
+        "blocks.map-embed",
+        "blocks.video",
+        "blocks.code",
+        "blocks.callout",
+        "blocks.quote",
+        "blocks.stats",
+        "blocks.downloads",
+        "blocks.faq",
+        "blocks.cta"
+      ],
+      "required": true,
+      "min": 1
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "posts"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "posts"
+    },
+    "authors": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::author.author",
+      "inversedBy": "posts"
+    },
+    "serviceAreas": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::service-area.service-area",
+      "inversedBy": "posts"
+    },
+    "solutions": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::solution.solution",
+      "inversedBy": "posts"
+    },
+    "projects": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::project.project",
+      "inversedBy": "posts"
+    },
+    "sectors": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::sector.sector",
+      "inversedBy": "posts"
+    },
+    "locations": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::location.location",
+      "inversedBy": "posts"
+    },
+    "partners": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::partner.partner",
+      "inversedBy": "posts"
+    },
+    "series": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::series.series",
+      "inversedBy": "posts"
+    },
+    "seriesOrder": {
+      "type": "integer",
+      "min": 1
+    },
+    "relatedPosts": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::post.post"
+    },
+    "publishDate": {
+      "type": "datetime"
+    },
+    "contentUpdatedAt": {
+      "type": "datetime"
+    },
+    "readingTimeMinutes": {
+      "type": "integer",
+      "min": 1
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "featuredRank": {
+      "type": "integer",
+      "min": 1
+    },
+    "showTableOfContents": {
+      "type": "boolean",
+      "default": true
+    },
+    "showOnHomepage": {
+      "type": "boolean",
+      "default": true
+    },
+    "keyTakeaways": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "component": "shared.cta",
+      "repeatable": false
+    },
+    "sources": {
+      "type": "component",
+      "component": "shared.source",
+      "repeatable": true
+    },
+    "socialText": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "socialImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}
